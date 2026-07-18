@@ -7,7 +7,17 @@ import java.util.Queue;
 import main.java.datastructures.Edge;
 import main.java.datastructures.Graph;
 
+/**
+ * Computes shortest paths from a source vertex in an unweighted graph
+ * using Breadth-First Search.
+ *
+ * Every edge must have weight 1.
+ *
+ * Time Complexity : O(V + E)
+ * Space Complexity: O(V)
+ */
 public class BFS {
+    private static final int EDGE_WEIGHT = 1;
     private final Graph graph;
 
     public BFS(Graph graph) {
@@ -37,17 +47,25 @@ public class BFS {
 
             for (Edge edge : this.graph.getNeighbors(current)) {
                 int neighbor = edge.to();
+                int weight = edge.weight();
+
+                if (weight != EDGE_WEIGHT) {
+                    throw new IllegalArgumentException(
+                        "BFS requires all edge weights to be 1. Found weight "
+                        + weight + " for edge " + current + " -> " + neighbor
+                    );
+                }
 
                 if (result[neighbor].getDistance() != -1) {
                     continue;
                 }
 
-                result[neighbor].setDistance(currentDistance + 1);
+                result[neighbor].setDistance(currentDistance + weight);
                 result[neighbor].setPredecessor(current);
 
-                // Optimization:
-                // If only the shortest path to a specific destination is required,
-                // return immediately when the destination is discovered (when neighbor == destination).
+                // If implementing distanceTo(source, destination),
+                // return as soon as the destination is first discovered.
+                // In BFS, the first discovery guarantees the shortest path.
 
                 queue.offer(neighbor);
             }
