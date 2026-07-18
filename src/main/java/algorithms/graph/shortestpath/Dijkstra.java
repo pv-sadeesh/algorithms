@@ -6,6 +6,7 @@ import java.util.Queue;
 
 import main.java.datastructures.Edge;
 import main.java.datastructures.Graph;
+import main.java.datastructures.Node;
 
 /**
  * Computes shortest paths from a source vertex using Dijkstra's algorithm.
@@ -42,10 +43,10 @@ public class Dijkstra {
 
         while (!queue.isEmpty()) {
             Node node = queue.poll();
-            int current = node.vertex;
+            int current = node.vertex();
             int currentDistance = result[current].getDistance();
 
-            if (currentDistance != node.distance) {
+            if (currentDistance != node.distance()) {
                 continue;
             }
 
@@ -77,14 +78,5 @@ public class Dijkstra {
         }
 
         return result;
-    }
-
-    private static record Node(int vertex, int distance) 
-        implements Comparable<Node> {
-        
-        @Override
-        public int compareTo(Node other) {
-            return Integer.compare(this.distance, other.distance);
-        }
     }
 }
